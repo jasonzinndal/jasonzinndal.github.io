@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jason Zinn | Breaking the Matrix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-light: #f8f9fa;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --text-dark: #111113;
+            --text-muted: #52525b;
+            --gold: #cca41d;
+            --red-flame: #ef4444;
+            --border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Pure CSS Repeating Pattern Tile */
+        /* Generates Golden Books, Golden Torches w/ Red Flames, and Red Idea Icons */
+        .matrix-tile-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background-color: #fcfdfd;
+            background-image: 
+                /* Red Flame 1 */
+                radial-gradient(circle at 18px 12px, var(--red-flame) 3px, transparent 4px),
+                /* Torch Handle 1 */
+                linear-gradient(45deg, transparent 44%, var(--gold) 44%, var(--gold) 56%, transparent 56%),
+                /* Book Cover 1 */
+                linear-gradient(to right, var(--gold) 14px, #ffffff 14px, #ffffff 16px, var(--gold) 16px, var(--gold) 30px, transparent 30px),
+                /* Red Bulb 1 */
+                radial-gradient(circle at 75px 22px, var(--red-flame) 5px, transparent 6px),
+                /* Bulb base 1 */
+                linear-gradient(to right, transparent 73px, var(--text-muted) 73px, var(--text-muted) 77px, transparent 77px),
+
+                /* Offset Tile Group to ensure >10 repetitions across viewports */
+                radial-gradient(circle at 118px 62px, var(--red-flame) 3px, transparent 4px),
+                linear-gradient(45deg, transparent 44%, var(--gold) 44%, var(--gold) 56%, transparent 56%),
+                linear-gradient(to right, var(--gold) 114px, #ffffff 114px, #ffffff 116px, var(--gold) 116px, var(--gold) 130px, transparent 130px),
+                radial-gradient(circle at 175px 72px, var(--red-flame) 5px, transparent 6px);
+            
+            background-size: 200px 100px;
+            opacity: 0.12; /* Keeps it subtle and beautifully readable */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Parallax Container */
+        .parallax-container {
+            height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            perspective: 300px;
+        }
+
+        section {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 2rem;
+            min-height: 100vh;
+            transform-style: preserve-3d;
+        }
+
+        /* Section overlays for lighting variations */
+        #hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(204, 164, 29, 0.08) 0%, transparent 70%);
+            z-index: -1; pointer-events: none;
+        }
+
+        /* Glassmorphic Cards & Layout Containers */
+        .content-container {
+            max-width: 900px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: #ffffff;
+            border: 1px solid rgba(204, 164, 29, 0.3);
+            color: var(--gold);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            color: var(--text-dark);
+        }
+
+        h1 span {
+            color: var(--gold);
+            background: linear-gradient(135deg, var(--gold), #e0b93c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lead {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--red-flame));
+            margin: 0.75rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* High Visibility Fancy Socials Grid */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        /* Custom light gradients for branding */
+        .sc-x { border-left: 5px solid #1fa1f1; }
+        .sc-insta { border-left: 5px solid #f0007b; }
+        .sc-tiktok { border-left: 5px solid #00f2fe; }
+        .sc-twitch { border-left: 5px solid #9146ff; }
+        .sc-kick { border-left: 5px solid #53fc18; }
+        .sc-yt { border-left: 5px solid #ff0000; }
+
+        .social-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .social-card span {
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Grid Frameworks */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .block-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 24px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.02);
+        }
+
+        .block-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .block-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Links & Toolkit Section */
+        .toolkit-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tool-link {
+            display: block;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition:  all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .tool-link:hover {
+            border-color: var(--gold);
+            background: #ffffff;
+            transform: scale(1.01);
+            box-shadow: 0 10px 30px rgba(204,164,29,0.06);
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .tool-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .tool-desc {
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        ul { list-style: none; }
+
+        li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        li::before {
+            content: '➔';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: #ffffff;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            z-index: 1;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="parallax-container">
+        <!-- Persistent Repeating Tile Background Element -->
+        <div class="matrix-tile-bg"></div>
+        
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <div class="hero-content">
+                <div class="badge">Halifax, Canada // System Aware</div>
+                <h1>I'm <span>Jason Zinn</span>. I know the rules, levels, and mechanics of the game.</h1>
+                <p class="lead">Spent countless hours processing deep layers of the internet to learn how the grid operates. Weaponizing standard software engineering with advanced GenAI to command the system workflow.</p>
+            </div>
+        </section>
+
+        <!-- SOCIALS SECTION -->
+        <section id="socials">
+            <div class="content-container">
+                <h2 class="section-title">Network Directory</h2>
+                
+                <div class="social-grid">
+                    <a href="https://x.com/jason_zinn_" target="_blank" class="social-card sc-x"><span>X // Twitter</span></a>
+                    <a href="https://www.instagram.com/jason_zinn_/" target="_blank" class="social-card sc-insta"><span>Instagram</span></a>
+                    <a href="https://www.tiktok.com/@jason_zinn" target="_blank" class="social-card sc-tiktok"><span>TikTok</span></a>
+                    <a href="https://www.twitch.tv/jason_zinn" target="_blank" class="social-card sc-twitch"><span>Twitch</span></a>
+                    <a href="https://kick.com/jasonzinn" target="_blank" class="social-card sc-kick"><span>Kick</span></a>
+                    <a href="https://www.youtube.com/@JasonZinn" target="_blank" class="social-card sc-yt"><span>YouTube</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COOL & USEFUL LINKS SECTION -->
+        <section id="toolkit" style="background: rgba(240, 242, 245, 0.4);">
+            <div class="content-container">
+                <h2 class="section-title">Essential Node Tools</h2>
+                
+                <div class="toolkit-stack">
+                    <a href="https://www.freecodecamp.org/" target="_blank" class="tool-link">
+                        <div class="tool-header">
+                            <span class="tool-name">FreeCodeCamp</span>
+                            <span class="tool-tag">Education</span>
+                        </div>
+                        <p class="tool-desc">The absolute best overall site on the web for Software Engineers to scale their foundational skills cleanly.</p>
+                    </a>
+
+                    <a href="https://leetcode.com/" target="_blank" class="tool-link">
+                        <div class="tool-header">
+                            <span class="tool-name">LeetCode</span>
+                            <span class="tool-tag">Algorithms</span>
+                        </div>
+                        <p class="tool-desc">The definitive industry standard for surviving data structures and technical algorithms interviews.</p>
+                    </a>
+
+                    <a href="https://github.com/" target="_blank" class="tool-link">
+                        <div class="tool-header">
+                            <span class="tool-name">GitHub</span>
+                            <span class="tool-tag">Deployment</span>
+                        </div>
+                        <p class="tool-desc">Working on minor open source patches alongside standard technical problem-solving are the fundamental vectors required to secure employment.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & SIMULATIONS -->
+        <section id="about">
+            <div class="content-container">
+                <h2 class="section-title">Core Systems Architecture</h2>
+                <div class="grid-2">
+                    <div class="block-card">
+                        <h3>Logical Vectors</h3>
+                        <p>Deeply engaged with mathematics and clean programmatic scripts. Mapping optimization engines and cracking structural constraints to build outside of mainstream paths.</p>
+                    </div>
+                    <div class="block-card">
+                        <h3>Simulators</h3>
+                        <ul>
+                            <li>Call of Duty: Warzone</li>
+                            <li>League of Legends</li>
+                            <li>Halo 3 <span style="color: var(--gold); font-weight:700;">(The Legacy Benchmark)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUANT & INTERESTS -->
+        <section id="interests">
+            <div class="content-container">
+                <h2 class="section-title">Strategic Channels</h2>
+                <div class="grid-2">
+                    <div class="block-card">
+                        <h3>Forecasting & Privacy</h3>
+                        <ul>
+                            <li>Quantitative forecasting matrices</li>
+                            <li>Advanced cryptocurrency trading models</li>
+                            <li>Bitcoin Core Platform (bitcoin.org framework)</li>
+                            <li>Monero privacy preservation protocol</li>
+                            <li>Polymarket binary prediction tracking</li>
+                        </ul>
+                    </div>
+                    <div class="block-card">
+                        <h3>Media Subroutines</h3>
+                        <p style="margin-bottom: 1rem;"><strong>Film Masterpiece:</strong> 1408 (The absolute reality glitch environment)</p>
+                        <p><strong>Stand-Up:</strong> Every historical and modern special delivered by Katt Williams and Dave Chappelle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            &copy; 2026 Jason Zinn. Running autonomous parameters outside the default engine.
+        </footer>
+
+    </div>
+
+</body>
+</html>
